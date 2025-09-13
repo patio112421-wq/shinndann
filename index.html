@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あなたにぴったりのYouTubeジャンル診断ツール</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #fefefe;
+            color: #333;
+            line-height: 1.7;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 40px 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            border: 1px solid #eee;
+        }
+        h1 {
+            text-align: center;
+            color: #c00;
+            border-bottom: 2px solid #c00;
+            padding-bottom: 10px;
+        }
+        .question-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .question-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        label {
+            display: block;
+            background: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            border: 1px solid #e9ecef;
+            transition: all 0.2s;
+        }
+        label:hover {
+            border-color: #c00;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #fff;
+            background: #c00;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #a00;
+        }
+        #result-area {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 1s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-item {
+            background: #fff8f8;
+            border: 2px solid #c00;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .result-item .rank {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #c00;
+            margin-right: 10px;
+        }
+        .result-item h3 {
+            display: inline-block;
+            margin: 0;
+            font-size: 1.5em;
+        }
+        .result-item .reason {
+            margin-top: 10px;
+            padding-left: 10px;
+            border-left: 3px solid #f8c0c0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>あなたにぴったりのYouTubeジャンル診断</h1>
+        <p>5つの質問に答えるだけで、あなたの強みを活かせるYouTubeジャンルが分かります。</p>
+
+        <form id="genre-finder-form">
+            <div class="question-section">
+                <p class="question-title">Q1. あなたの好きな発信スタイルは？</p>
+                <label><input type="radio" name="q1" value="talk" required> 自分の知識や体験を熱く語りたい</label>
+                <label><input type="radio" name="q1" value="show"> 黙々と、または静かに作業する様子を見せたい</label>
+                <label><input type="radio" name="q1" value="teach"> 物事を順序立てて、分かりやすく教えたい</label>
+                <label><input type="radio" name="q1" value="fun"> 企画やチャレンジで、みんなを楽しませたい</label>
+            </div>
+
+            <div class="question-section">
+                <p class="question-title">Q2. 動画で顔を出すことに抵抗は？</p>
+                <label><input type="radio" name="q2" value="face_ok" required> 全く抵抗ない。むしろ出したい！</label>
+                <label><input type="radio" name="q2" value="no_face"> できれば避けたい。顔や声を出さなくてもいいなら最高。</label>
+                <label><input type="radio" name="q2" value="voice_ok"> 顔は出したくないけど、声だけならOK。</label>
+            </div>
+
+            <div class="question-section">
+                <p class="question-title">Q3. 何時間でも没頭できるテーマは？</p>
+                <label><input type="radio" name="q3" value="hobby" required> ゲーム、映画、音楽などの趣味やエンタメ</label>
+                <label><input type="radio" name="q3" value="knowledge" required> ビジネス、投資、ガジェットなどの専門知識や学習</label>
+                <label><input type="radio" name="q3" value="life" required> 料理、掃除、旅行、インテリアなどの暮らしや体験</label>
+                <label><input type="radio" name="q3" value="create" required> イラスト、ハンドメイド、DIYなど、何かを作ること</label>
+            </div>
+            
+            <div class="question-section">
+                <p class="question-title">Q4. どんな動画を作るのが好き？</p>
+                <label><input type="radio" name="q4" value="short" required> 短くテンポよく！インパクト重視の動画</label>
+                <label><input type="radio" name="q4" value="long" required> 情報を網羅した、じっくり見せる長尺動画</label>
+                <label><input type="radio" name="q4" value="live" required> 編集は苦手…ライブ配信でリアルタイムに交流したい</label>
+            </div>
+            
+            <div class="question-section">
+                <p class="question-title">Q5. YouTubeで何を目指したい？</p>
+                <label><input type="radio" name="q5" value="connect" required> とにかく好きを共有して、仲間と繋がりたい</label>
+                <label><input type="radio" name="q5" value="expert" required> 専門家として有名になり、信頼されたい</label>
+                <label><input type="radio" name="q5" value="monetize" required> 本業レベルで、しっかり収益化したい</label>
+            </div>
+
+            <button type="submit">診断する</button>
+        </form>
+
+        <div id="result-area">
+            <h1>診断結果</h1>
+            <p style="text-align:center;">あなたにおすすめのYouTubeジャンルはこちら！</p>
+            <div id="results"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('genre-finder-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = e.target;
+            const answers = {
+                q1: form.q1.value,
+                q2: form.q2.value,
+                q3: form.q3.value,
+                q4: form.q4.value,
+                q5: form.q5.value
+            };
+
+            const genres = {
+                'ゲーム実況': { score: 0, reason: '' },
+                'Vlog (ブイログ)': { score: 0, reason: '' },
+                '解説・教育系': { score: 0, reason: '' },
+                '料理・レシピ': { score: 0, reason: '' },
+                '商品レビュー': { score: 0, reason: '' },
+                'ASMR・作業動画': { score: 0, reason: '' },
+                'エンタメ・やってみた系': { score: 0, reason: '' },
+                '音楽・演奏してみた': { score: 0, reason: '' },
+                'ショート動画特化': { score: 0, reason: '' }
+            };
+
+            // Scoring Logic
+            // Q1: Style
+            if (answers.q1 === 'talk') { genres['Vlog (ブイログ)'].score += 2; genres['ゲーム実況'].score += 2; genres['商品レビュー'].score += 2; }
+            if (answers.q1 === 'show') { genres['ASMR・作業動画'].score += 3; genres['料理・レシピ'].score += 2; genres['音楽・演奏してみた'].score += 2; }
+            if (answers.q1 === 'teach') { genres['解説・教育系'].score += 3; genres['商品レビュー'].score += 2; }
+            if (answers.q1 === 'fun') { genres['エンタメ・やってみた系'].score += 3; genres['ゲーム実況'].score += 2; genres['ショート動画特化'].score += 2; }
+            
+            // Q2: Face
+            if (answers.q2 === 'face_ok') { genres['Vlog (ブイログ)'].score += 3; genres['エンタメ・やってみた系'].score += 2; genres['商品レビュー'].score += 2; genres['ゲーム実況'].score += 1;}
+            if (answers.q2 === 'no_face') { genres['ASMR・作業動画'].score += 3; genres['料理・レシピ'].score += 2; genres['音楽・演奏してみた'].score += 2; genres['解説・教育系'].score += 1;}
+            if (answers.q2 === 'voice_ok') { genres['解説・教育系'].score += 2; genres['ゲーム実況'].score += 2; genres['ASMR・作業動画'].score += 1; }
+
+            // Q3: Topic
+            if (answers.q3 === 'hobby') { genres['ゲーム実況'].score += 3; genres['音楽・演奏してみた'].score += 2; genres['エンタメ・やってみた系'].score += 2; }
+            if (answers.q3 === 'knowledge') { genres['解説・教育系'].score += 3; genres['商品レビュー'].score += 2; }
+            if (answers.q3 === 'life') { genres['Vlog (ブイログ)'].score += 3; genres['料理・レシピ'].score += 2; }
+            if (answers.q3 === 'create') { genres['ASMR・作業動画'].score += 2; genres['料理・レシピ'].score += 2; genres['音楽・演奏してみた'].score += 2; }
+
+            // Q4: Length
+            if (answers.q4 === 'short') { genres['ショート動画特化'].score += 4; genres['エンタメ・やってみた系'].score += 1; }
+            if (answers.q4 === 'long') { genres['解説・教育系'].score += 3; genres['ゲーム実況'].score += 2; }
+            if (answers.q4 === 'live') { genres['ゲーム実況'].score += 3; genres['Vlog (ブイログ)'].score += 2; }
+            
+            // Q5: Goal
+            if (answers.q5 === 'connect') { genres['Vlog (ブイログ)'].score += 2; genres['ゲーム実況'].score += 2; genres['音楽・演奏してみた'].score += 2; }
+            if (answers.q5 === 'expert') { genres['解説・教育系'].score += 3; genres['商品レビュー'].score += 2; }
+            if (answers.q5 === 'monetize') { genres['解説・教育系'].score += 3; genres['商品レビュー'].score += 2; }
+
+            // Set reasons
+            genres['ゲーム実況'].reason = 'ゲームという共通の趣味を通して、あなたのトーク力やリアクションでファンと繋がりやすいジャンルです。ライブ配信との相性も抜群！';
+            genres['Vlog (ブイログ)'].reason = 'あなたのライフスタイルや体験そのものがコンテンツになります。人柄やトークでファンを魅了し、コミュニティを築きたいあなたにぴったりです。';
+            genres['解説・教育系'].reason = 'あなたの専門知識が、誰かの役に立ちます。論理的な説明が得意で、専門家として信頼されたいあなたに最適。収益性も高い傾向にあります。';
+            genres['料理・レシピ'].reason = '料理という暮らしに身近なテーマは、顔出しなしでも始めやすいのが魅力。作業を見せるのが得意なあなたに向いています。';
+            genres['商品レビュー'].reason = 'あなたの好きなモノへの熱意や知識が、視聴者の購買を後押しします。分かりやすく教えるのが得意なあなたにおすすめです。';
+            genres['ASMR・作業動画'].reason = '顔出しやトーク不要で、あなたの作業風景や心地よい音がコンテンツになります。黙々と作業するのが好きなあなたにぴったりのジャンルです。';
+            genres['エンタメ・やってみた系'].reason = 'あなたの企画力やチャレンジ精神が光ります。みんなを楽しませたいという気持ちが強いあなたに最適で、ヒットすれば一気に知名度が上がります。';
+            genres['音楽・演奏してみた'].reason = 'あなたの音楽スキルがそのまま強みになります。言葉の壁を越えて、世界中の人と繋がれる可能性を秘めたジャンルです。';
+            genres['ショート動画特化'].reason = 'テンポのいい動画作りが得意なあなたに最適。短時間で多くの人に見てもらえるチャンスがあり、他のジャンルへの入口としても有効です。';
+
+            const sortedGenres = Object.entries(genres).sort((a, b) => b[1].score - a[1].score);
+
+            // Display results
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+            const ranks = ['🥇', '🥈', '🥉'];
+            for (let i = 0; i < 3; i++) {
+                const [name, data] = sortedGenres[i];
+                resultsDiv.innerHTML += `
+                    <div class="result-item">
+                        <h3><span class="rank">${ranks[i]}</span>${name}</h3>
+                        <p class="reason">${data.reason}</p>
+                    </div>
+                `;
+            }
+
+            document.getElementById('genre-finder-form').style.display = 'none';
+            document.getElementById('result-area').style.display = 'block';
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>
